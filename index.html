@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>WHOOP OAuth Complete</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WHOOP OAuth Complete</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    code, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    textarea { width: 100%; min-height: 120px; }
+    .box { background: #f5f5f5; border-radius: 8px; padding: 16px; }
+  </style>
 </head>
 <body>
-<h1>WHOOP authorization complete</h1>
-<p>Copy the full URL from the browser address bar and paste it into whoop-cli.</p>
-<script>
-document.body.insertAdjacentHTML(
-'beforeend',
-'<p><strong>Current URL:</strong></p><pre style="white-space:pre-wrap">' + window.location.href + '</pre>'
-);
-</script>
+  <h1>WHOOP authorization complete</h1>
+  <p>If you were sent here after logging in, copy the full URL from your browser address bar and paste it into <code>whoop-cli auth login</code>.</p>
+  <div class="box">
+    <p><strong>Current URL:</strong></p>
+    <textarea id="u" readonly></textarea>
+  </div>
+  <script>
+    document.getElementById('u').value = window.location.href;
+  </script>
 </body>
 </html>
